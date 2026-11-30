@@ -4,6 +4,33 @@
   // names, card color, artwork, optional artwork class, and optional NEW expiry.
   const games = [
   [
+    "water-sort",
+    "ウォーターソート",
+    "Water Sort",
+    "#ffe3f1",
+    "<svg class=\"game-art\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect x=\"6\" y=\"6\" width=\"52\" height=\"52\" rx=\"12\" fill=\"#ffe3f1\"/><path d=\"M17 13h11v29a7 7 0 0 1-14 0V13z\" fill=\"#fff\" stroke=\"#b8a6cc\" stroke-width=\"2.2\" transform=\"translate(3,2)\"/><rect x=\"19.5\" y=\"36\" width=\"8\" height=\"9\" fill=\"#ff8fb8\"/><rect x=\"19.5\" y=\"27\" width=\"8\" height=\"9\" fill=\"#6ec6ff\"/><rect x=\"19.5\" y=\"18\" width=\"8\" height=\"6\" fill=\"#ffd93d\"/><path d=\"M39 15h11v29a7 7 0 0 1-14 0V15z\" fill=\"#fff\" stroke=\"#b8a6cc\" stroke-width=\"2.2\" transform=\"translate(1,0)\"/><rect x=\"41\" y=\"36\" width=\"8\" height=\"9\" fill=\"#95e1a3\"/><rect x=\"41\" y=\"27\" width=\"8\" height=\"9\" fill=\"#b79ced\"/></svg>",
+    "picker-watersort",
+    "2026-12-14"
+  ],
+  [
+    "rush-hour",
+    "ラッシュアワー",
+    "Rush Hour",
+    "#ffedcc",
+    "<svg class=\"game-art\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect x=\"6\" y=\"6\" width=\"52\" height=\"52\" rx=\"12\" fill=\"#ffedcc\"/><rect x=\"10\" y=\"16\" width=\"30\" height=\"12\" rx=\"6\" fill=\"#ff5d5d\"/><rect x=\"19\" y=\"10\" width=\"14\" height=\"9\" rx=\"4\" fill=\"#ff8a8a\"/><rect x=\"22\" y=\"12\" width=\"8\" height=\"5\" rx=\"2\" fill=\"#d9f0fb\"/><circle cx=\"18\" cy=\"29\" r=\"4\" fill=\"#333a45\"/><circle cx=\"33\" cy=\"29\" r=\"4\" fill=\"#333a45\"/><rect x=\"26\" y=\"38\" width=\"28\" height=\"11\" rx=\"5.5\" fill=\"#6ec6ff\"/><rect x=\"33\" y=\"33\" width=\"12\" height=\"7\" rx=\"3.5\" fill=\"#a8ddff\"/><circle cx=\"33\" cy=\"50\" r=\"3.6\" fill=\"#333a45\"/><circle cx=\"47\" cy=\"50\" r=\"3.6\" fill=\"#333a45\"/><path d=\"M52 22h6M55 19l3 3-3 3\" stroke=\"#e8871e\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+    "picker-rushhour",
+    "2026-12-14"
+  ],
+  [
+    "nonogram",
+    "おえかきロジック",
+    "Nonogram",
+    "#d9f2e2",
+    "<svg class=\"game-art\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect x=\"6\" y=\"6\" width=\"52\" height=\"52\" rx=\"12\" fill=\"#d9f2e2\"/><g><rect x=\"14\" y=\"22\" width=\"9\" height=\"9\" rx=\"2\" fill=\"#eaf6ee\"/><rect x=\"23\" y=\"22\" width=\"9\" height=\"9\" rx=\"2\" fill=\"#ff8fb8\"/><rect x=\"32\" y=\"22\" width=\"9\" height=\"9\" rx=\"2\" fill=\"#ff8fb8\"/><rect x=\"41\" y=\"22\" width=\"9\" height=\"9\" rx=\"2\" fill=\"#eaf6ee\"/><rect x=\"14\" y=\"31\" width=\"9\" height=\"9\" rx=\"2\" fill=\"#ff8fb8\"/><rect x=\"23\" y=\"31\" width=\"9\" height=\"9\" rx=\"2\" fill=\"#ff8fb8\"/><rect x=\"32\" y=\"31\" width=\"9\" height=\"9\" rx=\"2\" fill=\"#ff8fb8\"/><rect x=\"41\" y=\"31\" width=\"9\" height=\"9\" rx=\"2\" fill=\"#ff8fb8\"/><rect x=\"14\" y=\"40\" width=\"9\" height=\"9\" rx=\"2\" fill=\"#eaf6ee\"/><rect x=\"23\" y=\"40\" width=\"9\" height=\"9\" rx=\"2\" fill=\"#ff8fb8\"/><rect x=\"32\" y=\"40\" width=\"9\" height=\"9\" rx=\"2\" fill=\"#ff8fb8\"/><rect x=\"41\" y=\"40\" width=\"9\" height=\"9\" rx=\"2\" fill=\"#eaf6ee\"/><rect x=\"14\" y=\"13\" width=\"9\" height=\"9\" rx=\"2\" fill=\"#eaf6ee\"/><rect x=\"23\" y=\"13\" width=\"9\" height=\"9\" rx=\"2\" fill=\"#eaf6ee\"/><rect x=\"32\" y=\"13\" width=\"9\" height=\"9\" rx=\"2\" fill=\"#eaf6ee\"/><rect x=\"41\" y=\"13\" width=\"9\" height=\"9\" rx=\"2\" fill=\"#eaf6ee\"/></g><circle cx=\"18\" cy=\"17\" r=\"2\" fill=\"#7a9a86\"/><circle cx=\"36\" cy=\"17\" r=\"2\" fill=\"#7a9a86\"/></svg>",
+    "picker-nonogram",
+    "2026-12-14"
+  ],
+  [
     "mood-stars",
     "きょうのきぶん星",
     "Mood Stars",
@@ -272,33 +299,6 @@
     "<span class=\"game-art\" aria-hidden=\"true\">🏐</span>",
     "",
     ""
-  ],
-  [
-    "water-sort",
-    "ウォーターソート",
-    "Water Sort",
-    "#ffe3f1",
-    "<svg class=\"game-art\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect x=\"6\" y=\"6\" width=\"52\" height=\"52\" rx=\"12\" fill=\"#ffe3f1\"/><path d=\"M17 13h11v29a7 7 0 0 1-14 0V13z\" fill=\"#fff\" stroke=\"#b8a6cc\" stroke-width=\"2.2\" transform=\"translate(3,2)\"/><rect x=\"19.5\" y=\"36\" width=\"8\" height=\"9\" fill=\"#ff8fb8\"/><rect x=\"19.5\" y=\"27\" width=\"8\" height=\"9\" fill=\"#6ec6ff\"/><rect x=\"19.5\" y=\"18\" width=\"8\" height=\"6\" fill=\"#ffd93d\"/><path d=\"M39 15h11v29a7 7 0 0 1-14 0V15z\" fill=\"#fff\" stroke=\"#b8a6cc\" stroke-width=\"2.2\" transform=\"translate(1,0)\"/><rect x=\"41\" y=\"36\" width=\"8\" height=\"9\" fill=\"#95e1a3\"/><rect x=\"41\" y=\"27\" width=\"8\" height=\"9\" fill=\"#b79ced\"/></svg>",
-    "picker-watersort",
-    "2026-12-14"
-  ],
-  [
-    "rush-hour",
-    "ラッシュアワー",
-    "Rush Hour",
-    "#ffedcc",
-    "<svg class=\"game-art\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect x=\"6\" y=\"6\" width=\"52\" height=\"52\" rx=\"12\" fill=\"#ffedcc\"/><rect x=\"10\" y=\"16\" width=\"30\" height=\"12\" rx=\"6\" fill=\"#ff5d5d\"/><rect x=\"19\" y=\"10\" width=\"14\" height=\"9\" rx=\"4\" fill=\"#ff8a8a\"/><rect x=\"22\" y=\"12\" width=\"8\" height=\"5\" rx=\"2\" fill=\"#d9f0fb\"/><circle cx=\"18\" cy=\"29\" r=\"4\" fill=\"#333a45\"/><circle cx=\"33\" cy=\"29\" r=\"4\" fill=\"#333a45\"/><rect x=\"26\" y=\"38\" width=\"28\" height=\"11\" rx=\"5.5\" fill=\"#6ec6ff\"/><rect x=\"33\" y=\"33\" width=\"12\" height=\"7\" rx=\"3.5\" fill=\"#a8ddff\"/><circle cx=\"33\" cy=\"50\" r=\"3.6\" fill=\"#333a45\"/><circle cx=\"47\" cy=\"50\" r=\"3.6\" fill=\"#333a45\"/><path d=\"M52 22h6M55 19l3 3-3 3\" stroke=\"#e8871e\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
-    "picker-rushhour",
-    "2026-12-14"
-  ],
-  [
-    "nonogram",
-    "おえかきロジック",
-    "Nonogram",
-    "#d9f2e2",
-    "<svg class=\"game-art\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect x=\"6\" y=\"6\" width=\"52\" height=\"52\" rx=\"12\" fill=\"#d9f2e2\"/><g><rect x=\"14\" y=\"22\" width=\"9\" height=\"9\" rx=\"2\" fill=\"#eaf6ee\"/><rect x=\"23\" y=\"22\" width=\"9\" height=\"9\" rx=\"2\" fill=\"#ff8fb8\"/><rect x=\"32\" y=\"22\" width=\"9\" height=\"9\" rx=\"2\" fill=\"#ff8fb8\"/><rect x=\"41\" y=\"22\" width=\"9\" height=\"9\" rx=\"2\" fill=\"#eaf6ee\"/><rect x=\"14\" y=\"31\" width=\"9\" height=\"9\" rx=\"2\" fill=\"#ff8fb8\"/><rect x=\"23\" y=\"31\" width=\"9\" height=\"9\" rx=\"2\" fill=\"#ff8fb8\"/><rect x=\"32\" y=\"31\" width=\"9\" height=\"9\" rx=\"2\" fill=\"#ff8fb8\"/><rect x=\"41\" y=\"31\" width=\"9\" height=\"9\" rx=\"2\" fill=\"#ff8fb8\"/><rect x=\"14\" y=\"40\" width=\"9\" height=\"9\" rx=\"2\" fill=\"#eaf6ee\"/><rect x=\"23\" y=\"40\" width=\"9\" height=\"9\" rx=\"2\" fill=\"#ff8fb8\"/><rect x=\"32\" y=\"40\" width=\"9\" height=\"9\" rx=\"2\" fill=\"#ff8fb8\"/><rect x=\"41\" y=\"40\" width=\"9\" height=\"9\" rx=\"2\" fill=\"#eaf6ee\"/><rect x=\"14\" y=\"13\" width=\"9\" height=\"9\" rx=\"2\" fill=\"#eaf6ee\"/><rect x=\"23\" y=\"13\" width=\"9\" height=\"9\" rx=\"2\" fill=\"#eaf6ee\"/><rect x=\"32\" y=\"13\" width=\"9\" height=\"9\" rx=\"2\" fill=\"#eaf6ee\"/><rect x=\"41\" y=\"13\" width=\"9\" height=\"9\" rx=\"2\" fill=\"#eaf6ee\"/></g><circle cx=\"18\" cy=\"17\" r=\"2\" fill=\"#7a9a86\"/><circle cx=\"36\" cy=\"17\" r=\"2\" fill=\"#7a9a86\"/></svg>",
-    "picker-nonogram",
-    "2026-12-14"
   ]
 ];
   const site = new URL('./', document.currentScript.src);
