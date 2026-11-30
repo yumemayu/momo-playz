@@ -1,0 +1,101 @@
+/* Nonogram — read the number clues, fill squares, reveal the picture */
+.ng-board {
+  background: #fbfefc;
+  border: 3px solid #7cc478;
+  border-radius: 22px;
+  padding: 14px 10px;
+  text-align: center;
+}
+.ng-board.game-field { height: auto; min-height: 0; }
+.ng-grid {
+  display: grid;
+  gap: 3px;
+  margin: 0 auto;
+  max-width: 330px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+.ng-corner { }
+.ng-chint {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  font-size: .72rem;
+  font-weight: 900;
+  color: #5f8a6e;
+  line-height: 1.25;
+  padding-bottom: 2px;
+  font-family: Arial, sans-serif;
+}
+.ng-rhint {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  font-size: .72rem;
+  font-weight: 900;
+  color: #5f8a6e;
+  padding-right: 4px;
+  font-family: Arial, sans-serif;
+}
+.ng-cell {
+  aspect-ratio: 1;
+  min-height: 0;
+  padding: 0;
+  border: 2px solid #d5e8da;
+  border-radius: 22%;
+  background: #f0f7f2;
+  color: #a9c3b1;
+  font-size: .8rem;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  -webkit-tap-highlight-color: transparent;
+}
+.ng-cell.filled { background: #ff8fb8; border-color: #ff8fb8; }
+.ng-cell.x { background: #f0f7f2; }
+.ng-cell.edge-r { margin-right: 3px; }
+.ng-cell.edge-b { margin-bottom: 3px; }
+.ng-board.preview .ng-cell { cursor: default; }
+.ng-board.won .ng-cell { border-color: #ffffff; cursor: default; animation: ng-pop .45s ease; }
+@keyframes ng-pop {
+  40% { transform: scale(1.12); }
+}
+.ng-controls {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.ng-controls button {
+  flex: 1;
+  min-height: 48px;
+  background: #fff;
+  color: #3d6b4c;
+  border: 2px solid #bfe3cc;
+  box-shadow: 0 2px 0 #bfe3cc;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.ng-controls button[aria-pressed="true"] {
+  background: #3fae6a;
+  border-color: #2e8b57;
+  box-shadow: 0 2px 0 #2e8b57;
+  color: #fff;
+}
+.ng-swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  background: #ff8fb8;
+  display: inline-block;
+}
+.ng-verdict { font-size: 1.05rem; font-weight: 800; color: #1d7a4f; min-height: 1.4em; }
+@media (prefers-reduced-motion: reduce) {
+  .ng-board.won .ng-cell { animation: none; }
+}

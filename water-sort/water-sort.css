@@ -1,0 +1,95 @@
+/* Water Sort — pour the coloured water until each tube holds one colour */
+.ws-board {
+  background: #fffafd;
+  border: 3px solid #f58bb8;
+  border-radius: 22px;
+  padding: 18px 10px 12px;
+  text-align: center;
+}
+.ws-board.game-field { height: auto; min-height: 0; }
+.ws-tubes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 12px;
+  max-width: 340px;
+  margin: 0 auto;
+}
+.ws-tube {
+  position: relative;
+  isolation: isolate;
+  width: 52px;
+  height: 158px;
+  padding: 0;
+  border: 4px solid #b8a6cc;
+  border-top: none;
+  border-radius: 6px 6px 26px 26px;
+  background: rgba(255, 255, 255, .7);
+  display: flex;
+  flex-direction: column-reverse;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform .16s ease, box-shadow .16s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.ws-tube::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -6px;
+  right: -6px;
+  height: 9px;
+  border: 4px solid #b8a6cc;
+  border-radius: 8px;
+  background: #fff;
+  z-index: 2;
+}
+.ws-tube .ws-seg { height: 34px; width: 100%; flex: none; }
+.ws-tube .ws-seg.top { box-shadow: inset 0 3px 0 rgba(255, 255, 255, .45); }
+.ws-tube.selected {
+  transform: translateY(-12px);
+  box-shadow: 0 0 0 4px #ffb340, 0 10px 14px rgba(240, 170, 60, .35);
+}
+.ws-tube.done { border-color: #7cc478; }
+.ws-tube.done::before { border-color: #7cc478; }
+.ws-board.preview .ws-tube { cursor: default; }
+.ws-tube.shake { animation: ws-shake .35s ease; }
+@keyframes ws-shake {
+  20% { transform: translateX(-4px); }
+  45% { transform: translateX(4px); }
+  70% { transform: translateX(-2px); }
+}
+.ws-tube.selected.shake { animation: ws-shake-sel .35s ease; }
+@keyframes ws-shake-sel {
+  20% { transform: translateY(-12px) translateX(-4px); }
+  45% { transform: translateY(-12px) translateX(4px); }
+  70% { transform: translateY(-12px) translateX(-2px); }
+}
+.ws-shelf {
+  height: 10px;
+  background: #f6d9ea;
+  border-radius: 6px;
+  margin: 12px 18px 2px;
+}
+.ws-controls {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.ws-controls button {
+  flex: 1;
+  min-height: 48px;
+  background: #fff;
+  color: #8a4a6b;
+  border: 2px solid #f2b8d2;
+  box-shadow: 0 2px 0 #f2b8d2;
+}
+.ws-controls button:disabled { opacity: .45; box-shadow: none; }
+.ws-verdict { font-size: 1.05rem; font-weight: 800; color: #a03a68; min-height: 1.4em; }
+.ws-board.won .ws-tube { animation: ws-bounce .5s ease; }
+@keyframes ws-bounce {
+  40% { transform: translateY(-8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ws-tube.shake, .ws-tube.selected.shake, .ws-board.won .ws-tube { animation: none; }
+}

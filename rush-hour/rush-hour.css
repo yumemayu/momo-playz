@@ -1,0 +1,84 @@
+/* Rush Hour — slide the cars, let the red car out.
+   Vehicles are inline SVG with gradients, cabins, windows and wheels so
+   they read as chunky little 3D cars, not flat rectangles. */
+.rh-board {
+  background: #f7fbff;
+  border: 3px solid #f2a544;
+  border-radius: 22px;
+  padding: 16px 12px 10px;
+  text-align: center;
+}
+.rh-board.game-field { height: auto; min-height: 0; }
+.rh-lot {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 336px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  background: #eef3f9;
+  border: 3px solid #c3d3e6;
+  border-radius: 16px;
+  background-image:
+    linear-gradient(#d8e2ee 2px, transparent 2px),
+    linear-gradient(90deg, #d8e2ee 2px, transparent 2px);
+  background-size: 16.6667% 16.6667%;
+  touch-action: none;
+}
+.rh-exit {
+  position: absolute;
+  right: -14px;
+  top: 41.6667%;
+  transform: translateY(-50%);
+  background: #ff5d5d;
+  color: #fff;
+  font-size: .66rem;
+  font-weight: 900;
+  letter-spacing: .14em;
+  border-radius: 7px;
+  padding: 6px 3px;
+  writing-mode: vertical-rl;
+  box-shadow: 0 2px 5px rgba(214, 61, 61, .4);
+  z-index: 3;
+}
+.rh-notch {
+  position: absolute;
+  right: -4px;
+  top: 33.3333%;
+  width: 7px;
+  height: 16.6667%;
+  background: #f7fbff;
+  z-index: 1;
+}
+.rh-car {
+  position: absolute;
+  padding: 1.2%;
+  cursor: grab;
+  touch-action: none;
+  transition: left .18s ease, top .18s ease;
+  -webkit-tap-highlight-color: transparent;
+  z-index: 2;
+}
+.rh-car svg { display: block; width: 100%; height: 100%; pointer-events: none; }
+.rh-car.drag { transition: none; cursor: grabbing; z-index: 6; filter: drop-shadow(0 6px 8px rgba(60, 80, 110, .35)); }
+.rh-car.red { z-index: 3; filter: drop-shadow(0 0 7px rgba(255, 93, 93, .55)); }
+.rh-car.red.drag { filter: drop-shadow(0 6px 8px rgba(60, 80, 110, .35)) drop-shadow(0 0 7px rgba(255, 93, 93, .55)); }
+.rh-car.out { transition: left .55s ease-in; }
+.rh-board.preview .rh-car { pointer-events: none; }
+.rh-par {
+  margin: 10px 0 2px;
+  font-weight: 800;
+  color: #7a5a28;
+  font-size: .9rem;
+}
+.rh-par output { color: #d67f06; }
+.rh-controls { display: flex; margin-top: 10px; }
+.rh-controls button {
+  flex: 1;
+  min-height: 48px;
+  background: #fff;
+  color: #8a5a1e;
+  border: 2px solid #f2cf9a;
+  box-shadow: 0 2px 0 #f2cf9a;
+}
+.rh-controls button:disabled { opacity: .45; box-shadow: none; }
+.rh-verdict { font-size: 1.05rem; font-weight: 800; color: #a85b12; min-height: 1.4em; }
