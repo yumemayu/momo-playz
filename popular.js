@@ -36,7 +36,10 @@
   'chick-cross': ['chick-cross', []],
     'shadow-light': ['shadow-light', ['easy', 'normal', 'hard']],
     'cube-count': ['cube-count', ['easy', 'normal', 'hard']],
-    'whats-next': ['whats-next', ['easy', 'normal', 'hard']]
+    'whats-next': ['whats-next', ['easy', 'normal', 'hard']],
+    'water-sort': ['water-sort', ['easy', 'normal', 'hard']],
+    'rush-hour': ['rush-hour', ['easy', 'normal', 'hard']],
+    'nonogram': ['nonogram', ['easy', 'normal', 'hard']]
   };
   const mainPicker = document.querySelector('main nav.game-picker:not(.recent-picker):not(.popular-picker):not(.newgames-picker)');
   if (!mainPicker) return;

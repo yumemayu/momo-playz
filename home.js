@@ -124,6 +124,7 @@
     'whats-next': 'puzzle', 'flow': 'puzzle', 'lights-out': 'puzzle',
     'hit-blow': 'puzzle', 'minesweeper': 'puzzle', 'hanoi': 'puzzle',
     'quoridor': 'puzzle', 'cat-trap': 'puzzle', 'one-stroke': 'puzzle',
+    'water-sort': 'puzzle', 'rush-hour': 'puzzle', 'nonogram': 'puzzle',
     'fry-catch': 'action', 'smiley-bun-catch': 'action', 'glasses-cat': 'action',
     'dodgeball': 'action', 'capybara-tap': 'action', 'pudding-table-jump': 'action',
     'slime-tower': 'action', 'chick-cross': 'action',

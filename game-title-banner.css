@@ -200,3 +200,19 @@
   --banner-color: #e8f4e5;
   --banner-ink: #4a7958;
 }
+
+[data-game="water-sort"] {
+  --banner-art: url("water-sort/banner.svg");
+  --banner-color: #ffd7e8;
+  --banner-ink: #b03a6b;
+}
+[data-game="rush-hour"] {
+  --banner-art: url("rush-hour/banner.svg");
+  --banner-color: #dff2fd;
+  --banner-ink: #c26a12;
+}
+[data-game="nonogram"] {
+  --banner-art: url("nonogram/banner.svg");
+  --banner-color: #d9f2e2;
+  --banner-ink: #1d7a4f;
+}
