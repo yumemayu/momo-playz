@@ -83,5 +83,8 @@
 
   updateBalance();
   window.addEventListener('pageshow', event => { if (event.persisted) updateBalance(); });
+  // Re-render when gems change on this page (mission bonus, challenge
+  // reward) as well as when they change on a game page.
+  window.addEventListener('momo-gems-change', updateBalance);
   if (typeof momoLanguage !== 'undefined') momoLanguage.subscribe(renderLabels);
 })();

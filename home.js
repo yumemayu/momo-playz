@@ -1,5 +1,5 @@
-/* Top page extras: a "Recently played" row (the games are remembered
-   on this device) and expiry for the NEW badges on game cards. */
+/* Top page: greeting, Today (challenge + missions), Continue, Charts,
+   New games, category filter. Missions auto-check — never tap to toggle. */
 (() => {
   // NEW badges disappear once their date has passed.
   const now = new Date();
@@ -35,12 +35,23 @@
   const main = document.querySelector('main');
   if (main) {
     main.addEventListener('click', (event) => {
-      const link = event.target.closest('nav.game-picker a, .toy-play, #mission-action, #surprise-result');
+      const link = event.target.closest('nav.game-picker a, .toy-play, #challenge-play, #chart-list a');
       if (!link || link.pathname.endsWith('/sticker-book/')) return;
       const path = pathOf(link);
       const list = load().filter((item) => item !== path);
       list.unshift(path);
       save(list.slice(0, MAX));
+      // Mission 1: first time opening this game on this device.
+      const dir = path.split('/').filter(Boolean).pop();
+      if (dir) {
+        const playedKey = 'momo:played:' + dir;
+        let isNew = false;
+        try {
+          isNew = !localStorage.getItem(playedKey);
+          if (isNew) localStorage.setItem(playedKey, new Date().toISOString().slice(0, 10));
+        } catch {}
+        if (isNew && window.momoStickers) window.momoStickers.markMission3('m1');
+      }
     });
   }
 
@@ -62,56 +73,224 @@
   if (typeof momoLanguage !== 'undefined') momoLanguage.subscribe(renderRecent);
 })();
 
+/* Greeting under the title: the saved nickname, or a plain Hello. */
 (() => {
-  if (!window.momoStickers?.dailyMission) return;
-  const panel = document.querySelector('#home-play');
-  const task = document.querySelector('#mission-task');
-  const action = document.querySelector('#mission-action');
-  const surprise = document.querySelector('#surprise-game');
-  const result = document.querySelector('#surprise-result');
-  const announcement = document.querySelector('#surprise-announcement');
-  const links = Array.from(document.querySelectorAll('#all-games-picker a[href]'));
-  let selected;
+  const line = document.getElementById('hello-line');
+  if (!line || typeof momoNickname === 'undefined') return;
+  const render = () => {
+    const name = momoNickname.read();
+    line.textContent = name
+      ? `👋 Hello, ${name}! 今日もあそぼう！ 🌈`
+      : '👋 Hello! 今日もあそぼう！ 🌈';
+    line.hidden = false;
+  };
+  render();
+  window.addEventListener('storage', event => {
+    if (momoNickname.matches(event.key)) render();
+  });
+  window.addEventListener('pageshow', render);
+})();
 
-  function renderMission() {
-    const mission = momoStickers.dailyMission();
-    task.textContent = momoLanguage.pick(mission.en, mission.ja);
-    action.href = mission.done ? 'sticker-book/#daily-stickers' : mission.path;
-    action.textContent = mission.done
-      ? momoLanguage.pick('✓ Done! See your sticker', '✓ クリア！ シールを見る')
-      : momoLanguage.pick('Play mission', 'ミッションで遊ぶ');
+/* Today: the date-picked challenge, three auto-checking missions, and the
+   progress bar. Completing all three awards +30 gems once per day. */
+(() => {
+  if (!window.momoStickers) return;
+  const card = document.getElementById('today-card');
+  if (!card) return;
+  const mainPicker = document.querySelector('main nav.game-picker[aria-labelledby="all-games-title"]');
+  const pick = (en, ja) => (typeof momoLanguage !== 'undefined' && momoLanguage.pick) ? momoLanguage.pick(en, ja) : en;
+  const anchorForDir = dir => mainPicker?.querySelector(`a[href="./${dir}/"], a[href="${dir}/"]`) || null;
+
+  const MISSIONS = [
+    { id: 'm1', en: 'Play a new game', ja: 'はじめてのゲームで遊ぼう' },
+    { id: 'm2', en: "Clear today's challenge", ja: '今日の挑戦をクリアしよう' },
+    { id: 'm3', en: 'Earn 20 gems today', ja: '今日ジェムを20ためる' }
+  ];
+
+  function renderToday() {
+    const challenge = momoStickers.todayChallenge();
+    const state = momoStickers.mission3State();
+    // Challenge row.
+    const artBox = document.getElementById('challenge-art');
+    const anchor = anchorForDir(challenge.dir);
+    artBox.replaceChildren();
+    const art = anchor?.firstElementChild?.cloneNode(true);
+    if (art) artBox.append(art);
+    document.getElementById('challenge-name').textContent = pick(challenge.en, challenge.ja);
+    const nameJa = document.getElementById('challenge-name-ja');
+    nameJa.textContent = challenge.ja;
+    nameJa.hidden = document.documentElement.lang.startsWith('ja');
+    const play = document.getElementById('challenge-play');
+    play.href = './' + challenge.dir + '/';
+    play.textContent = pick('Play →', 'あそぶ →');
+    const streak = momoStickers.challengeStreak();
+    const streakEl = document.getElementById('challenge-streak');
+    streakEl.hidden = streak <= 0;
+    if (streak > 0) streakEl.textContent = pick(`🔥${streak} days in a row`, `🔥${streak}日連続`);
+    // Missions.
+    const doneById = { m1: state.m1, m2: state.m2, m3: state.m3 };
+    const list = document.getElementById('mission-list');
+    list.replaceChildren();
+    let done = 0;
+    MISSIONS.forEach(mission => {
+      const isDone = !!doneById[mission.id];
+      if (isDone) done += 1;
+      const li = document.createElement('li');
+      li.className = isDone ? 'done' : '';
+      const box = document.createElement('span');
+      box.className = 'mission-box';
+      box.setAttribute('aria-hidden', 'true');
+      box.textContent = isDone ? '✅' : '⬜';
+      const text = document.createElement('span');
+      text.className = 'mission-text';
+      text.textContent = pick(mission.en, mission.ja);
+      li.append(box, text);
+      list.append(li);
+    });
+    document.getElementById('mission-bar-fill').style.width = Math.round((done / MISSIONS.length) * 100) + '%';
+    document.getElementById('mission-progress-text').textContent = done === MISSIONS.length
+      ? pick('3/3 · All done! +30 gems! 🎉', '3/3 · ぜんぶクリア！ +30ジェム！🎉')
+      : pick(`${done}/3 · +30 gems`, `${done}/3 · +30ジェム`);
+    // Award the all-three bonus if this visit completes the set.
+    momoStickers.checkMissionBonus();
   }
 
-  function renderSurprise() {
-    if (!selected) return;
-    const name = selected.querySelector('[data-ja], [data-en]')?.textContent ?? selected.textContent.trim();
-    result.textContent = name + ' →';
-  }
-
-  surprise.addEventListener('click', () => {
-    const candidates = links.length > 1 ? links.filter(link => link !== selected) : links;
-    selected = candidates[Math.floor(Math.random() * candidates.length)];
-    result.href = selected.href;
-    result.hidden = false;
-    result.classList.remove('surprise-reveal');
-    void result.offsetWidth;
-    result.classList.add('surprise-reveal');
-    renderSurprise();
-    announcement.textContent = result.textContent;
-  });
-  surprise.hidden = links.length === 0;
-  momoLanguage.subscribe(() => {
-    renderMission();
-    renderSurprise();
-  });
-  momoStickers.subscribe(renderMission);
-  window.addEventListener('pageshow', renderMission);
+  momoStickers.subscribe(renderToday);
+  if (typeof momoLanguage !== 'undefined') momoLanguage.subscribe(renderToday);
+  window.addEventListener('pageshow', renderToday);
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) renderMission();
+    if (!document.hidden) renderToday();
   });
-  setInterval(renderMission, 60000);
-  renderMission();
-  panel.hidden = false;
+  setInterval(renderToday, 60000);
+  renderToday();
+})();
+
+/* Charts: one section, two tabs — Popular (plays) and Best (top score). */
+(() => {
+  const CHARTS_URL = 'https://script.google.com/macros/s/AKfycbwIZWAIOqgmjctFItur6QacLZqf2zL6paAyLxFeCoV1cAnD2O3yV70ZiKiprBi1xTdIVQ/exec';
+  const list = document.getElementById('chart-list');
+  const note = document.getElementById('chart-note');
+  const tabs = Array.from(document.querySelectorAll('.chart-tab'));
+  if (!list || !note || !tabs.length) return;
+  const mainPicker = document.querySelector('main nav.game-picker[aria-labelledby="all-games-title"]');
+  const pick = (en, ja) => (typeof momoLanguage !== 'undefined' && momoLanguage.pick) ? momoLanguage.pick(en, ja) : en;
+  const anchorForDir = dir => mainPicker?.querySelector(`a[href="./${dir}/"], a[href="${dir}/"]`) || null;
+
+  let chartTab = 'pop';
+  let chartGen = 0;
+  let bestRequest = null;
+
+  function fetchBest() {
+    if (!bestRequest) {
+      bestRequest = fetch(CHARTS_URL + '?action=best')
+        .then(res => res.json())
+        .then(data => (data && Array.isArray(data.rows)) ? data.rows : [])
+        .catch(() => []);
+    }
+    return bestRequest;
+  }
+
+  function chartRow({ rank, anchor, meta, score }) {
+    const a = document.createElement('a');
+    a.className = 'chart-row';
+    a.href = anchor.getAttribute('href');
+    if (rank) {
+      const r = document.createElement('span');
+      r.className = 'chart-rank';
+      r.textContent = String(rank);
+      a.append(r);
+    }
+    const art = anchor.firstElementChild?.cloneNode(true);
+    if (art) a.append(art);
+    const name = document.createElement('span');
+    name.className = 'chart-name';
+    name.textContent = anchor.querySelector('[data-ja]')?.textContent?.trim() || anchor.textContent.trim();
+    a.append(name);
+    if (meta) {
+      const m = document.createElement('span');
+      m.className = 'chart-meta';
+      m.textContent = meta;
+      a.append(m);
+    }
+    if (score !== null && score !== undefined) {
+      const s = document.createElement('b');
+      s.className = 'chart-score';
+      s.textContent = score;
+      a.append(s);
+    }
+    return a;
+  }
+
+  async function renderChart() {
+    const gen = ++chartGen;
+    tabs.forEach(b => {
+      const on = b.dataset.chart === chartTab;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    list.replaceChildren();
+    note.textContent = '';
+    const loading = document.createElement('p');
+    loading.className = 'chart-loading';
+    loading.textContent = pick('Loading…', '読み込み中…');
+    list.append(loading);
+    if (chartTab === 'pop') {
+      if (!window.momoPopular) {
+        list.replaceChildren();
+        note.textContent = pick('Play some games and the popular ones will appear here!', 'あそぶと人気のゲームが出てくるよ');
+        return;
+      }
+      const { metric, values } = await window.momoPopular.get();
+      if (gen !== chartGen || chartTab !== 'pop') return;
+      const ranked = Object.entries(values)
+        .filter(([, n]) => n > 0)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 5);
+      list.replaceChildren();
+      if (!ranked.length) {
+        note.textContent = pick('Play some games and the popular ones will appear here!', 'あそぶと人気のゲームが出てくるよ');
+        return;
+      }
+      ranked.forEach(([gameId, n], i) => {
+        const dir = window.momoPopular.dirFor(gameId);
+        const anchor = dir && anchorForDir(dir);
+        if (!anchor) return;
+        list.append(chartRow({
+          rank: i + 1,
+          anchor,
+          meta: metric === 'plays'
+            ? pick(`♥ ${n} plays`, `♥ ${n}回`)
+            : pick(`♥ ${n} players`, `♥ ${n}にん`),
+          score: null
+        }));
+      });
+      return;
+    }
+    const rows = await fetchBest();
+    if (gen !== chartGen || chartTab !== 'best') return;
+    list.replaceChildren();
+    const shown = (rows || []).filter(r => {
+      if (!r || !r.game) return false;
+      const dir = window.momoPopular?.dirFor(r.game);
+      return dir && anchorForDir(dir);
+    }).slice(0, 8);
+    if (!shown.length) {
+      note.textContent = pick('Play a game to appear on the board!', 'ゲームで遊ぶとここにのるよ');
+      return;
+    }
+    shown.forEach(r => {
+      const anchor = anchorForDir(window.momoPopular.dirFor(r.game));
+      list.append(chartRow({ anchor, meta: r.name, score: String(r.score) }));
+    });
+  }
+
+  tabs.forEach(b => b.addEventListener('click', () => {
+    if (chartTab === b.dataset.chart) return;
+    chartTab = b.dataset.chart;
+    renderChart();
+  }));
+  if (typeof momoLanguage !== 'undefined') momoLanguage.subscribe(renderChart);
+  renderChart();
 })();
 
 /* Category filter for All Games (2026-11-19). */
@@ -153,38 +332,4 @@
   const pill = document.querySelector('.momo-language');
   const footer = document.querySelector('footer.feedback');
   if (pill && footer) footer.append(pill);
-})();
-
-/* New / Popular tab switcher (2026-11-19). popular.js marks its section
-   ready when data renders and calls refresh() here. */
-(() => {
-  const bar = document.querySelector('.home-tabs');
-  const newSec = document.getElementById('newgames');
-  const popSec = document.getElementById('popular');
-  if (!bar || !newSec || !popSec) return;
-  let current = 'new';
-  try { current = localStorage.getItem('momo:home-tab') || 'new'; } catch { /* ignore */ }
-  const wait = popSec.querySelector('.pop-wait');
-  function apply() {
-    const newReady = newSec.dataset.ready === '1' || newSec.querySelector('#newgames-picker')?.children.length > 0;
-    const popReady = popSec.dataset.ready === '1';
-    let show = current;
-    if (show === 'new' && !newReady && popReady) show = 'pop';
-    if (show === 'pop' && !popReady && newReady) show = 'new';
-    bar.querySelectorAll('.home-tab').forEach(b => b.classList.toggle('is-on', b.dataset.tab === show));
-    newSec.hidden = show !== 'new';
-    popSec.hidden = show !== 'pop';
-    if (wait) wait.hidden = popReady;
-    /* 'current' stays the visitor's own choice: the fallback above is
-       only a display state while the other shelf has no data yet. */
-  }
-  bar.addEventListener('click', e => {
-    const b = e.target.closest('.home-tab');
-    if (!b) return;
-    current = b.dataset.tab;
-    try { localStorage.setItem('momo:home-tab', current); } catch { /* ignore */ }
-    apply();
-  });
-  window.momoHomeTabs = { refresh: apply };
-  apply();
 })();

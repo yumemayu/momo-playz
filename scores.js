@@ -363,11 +363,18 @@ const gameScores = (() => {
     const result = origFinish(score, completed, growth);
     if (!awarded && !document.body.hasAttribute('data-stage-rewards')) {
       awarded = true;
-      const gain = completed ? 10 : 2;
+      // Clearing today's challenge game earns double gems (+20).
+      const challenge = window.momoStickers?.todayChallenge?.();
+      const isChallenge = !!completed && !!challenge && challenge.gameId === document.body.dataset.game;
+      const gain = completed ? (isChallenge ? 20 : 10) : 2;
       const before = get();
       const after = before + gain;
       set(after);
+      // Count today's gem earnings for mission 3 (20 gems a day).
+      const dayTotal = window.momoStickers?.addGemsToday?.(gain) ?? 0;
+      if (dayTotal >= 20) window.momoStickers?.markMission3?.('m3');
       let msg = pick(`💎 +${gain} Gems!`, `💎 ジェム +${gain}！`);
+      if (isChallenge) msg += pick(' Challenge ×2!', ' チャレンジ2倍！');
       if (Math.floor(after / 50) > Math.floor(before / 50)) {
         const milestone = Math.floor(after / 50) * 50;
         msg += pick(` You reached ${milestone} gems! 🎉`, ` ${milestone}ジェム達成！🎉`);

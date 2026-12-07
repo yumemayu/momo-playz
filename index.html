@@ -8,13 +8,14 @@
 <meta name="description" content="Play Momo Playz games, from Fry Catch and Momo Piano to circuit puzzles.">
 <link rel="stylesheet" href="game-picker.css">
 <link rel="stylesheet" href="language.css">
-<link rel="stylesheet" href="home.css?v=cute-home-1">
+<link rel="stylesheet" href="home.css?v=today-1">
 <script defer src="language.js"></script>
-<script defer src="stickers.js?v=daily-stickers"></script>
+<script defer src="nickname.js?v=compact"></script>
+<script defer src="stickers.js?v=today-1"></script>
 <script defer src="offline.js"></script>
-<script defer src="home.js?v=game-rows-4"></script>
-<script defer src="popular.js?v=pop-6"></script>
-<script defer src="coins.js?v=gem-celebration"></script>
+<script defer src="popular.js?v=charts-1"></script>
+<script defer src="home.js?v=today-1"></script>
+<script defer src="coins.js?v=gems-event-1"></script>
 <script defer src="home-decor.js?v=1"></script>
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#f272a7">
@@ -65,36 +66,46 @@ html:lang(ja) .pwa-en, html:not(:lang(ja)) .pwa-ja { display: none; }
   <h1>Momo Playz</h1>
   <span class="mascot" aria-hidden="true"><img class="mascot-face" src="assets/toy-shelf-capybara.webp" alt="" draggable="false"><svg class="mascot-hat" viewBox="0 0 60 44" focusable="false"><path d="M10 32 Q26 -8 52 22 Q32 16 12 36 Z" fill="#e5484d"/><rect x="5" y="30" width="48" height="9" rx="4.5" fill="#ffffff"/><circle cx="53" cy="23" r="6" fill="#ffffff"/></svg></span>
 </header>
+<p class="hello-line" id="hello-line" hidden></p>
 
-<section class="home-play" id="home-play" hidden>
-  <div class="home-mission">
-    <h2><span aria-hidden="true">🎯</span> <span data-ja="今日のミッション">Today’s mission</span></h2>
-    <p id="mission-task"></p>
-    <a id="mission-action"></a>
-  </div>
-  <div class="home-surprise">
-    <button type="button" id="surprise-game"><span aria-hidden="true">🎁</span> <span data-ja="おまかせ">Surprise me</span></button>
-    <a id="surprise-result" hidden></a>
-    <span id="surprise-announcement" class="home-sr-only" role="status"></span>
+<div class="home-top">
+<section class="today-card" id="today-card" aria-labelledby="today-title">
+  <div class="today-pattern" aria-hidden="true"></div>
+  <div class="today-body">
+    <h2 id="today-title"><span aria-hidden="true">⭐</span> <span data-ja="今日の挑戦">Today's Challenge</span></h2>
+    <div class="challenge-row">
+      <span class="challenge-art" id="challenge-art" aria-hidden="true"></span>
+      <span class="challenge-info"><b id="challenge-name"></b> <span class="challenge-ja" id="challenge-name-ja"></span><br><span data-ja="クリアでコイン2倍">Clear for 2× coins</span> <span aria-hidden="true">🪙×2</span> <span class="challenge-streak" id="challenge-streak" hidden></span></span>
+      <a id="challenge-play" class="today-play" href="#">Play →</a>
+    </div>
+    <h3 class="missions-title"><span aria-hidden="true">🎯</span> <span data-ja="今日のミッション">Today's Missions</span></h3>
+    <ul class="mission-list" id="mission-list"></ul>
+    <div class="mission-progress">
+      <div class="mission-bar" role="progressbar" aria-label="Missions"><i id="mission-bar-fill"></i></div>
+      <span id="mission-progress-text"></span>
+    </div>
   </div>
 </section>
 
-<div class="home-tabs" role="tablist" aria-label="Game shelves">
-  <button type="button" class="home-tab is-on" data-tab="new" data-ja="🆕 新着ゲーム">🆕 New games</button>
-  <button type="button" class="home-tab" data-tab="pop" data-ja="💗 人気のゲーム">💗 Popular games</button>
+<section class="recent home-game-row" id="recent" aria-labelledby="recent-title" hidden>
+  <h2 id="recent-title" class="recent-title"><span aria-hidden="true">🕒</span> <span data-ja="つづきから">Continue</span></h2>
+  <nav class="game-picker recent-picker" id="recent-picker" aria-label="Recently played games"></nav>
+</section>
+
+<section class="charts-card" id="charts" aria-labelledby="charts-title">
+  <h2 id="charts-title"><span aria-hidden="true">📊</span> <span data-ja="ランキング">Charts</span></h2>
+  <div class="chart-tabs" role="tablist" aria-label="Charts">
+    <button type="button" class="chart-tab is-on" data-chart="pop" role="tab" aria-selected="true" data-ja="💗 人気">💗 Popular</button>
+    <button type="button" class="chart-tab" data-chart="best" role="tab" aria-selected="false" data-ja="🏆 ベスト">🏆 Best</button>
+  </div>
+  <div id="chart-list" class="chart-list" role="tabpanel"></div>
+  <p class="chart-note" id="chart-note"></p>
+</section>
 </div>
+
 <section class="newgames home-game-row" id="newgames" aria-labelledby="newgames-title" hidden>
   <h2 id="newgames-title" class="newgames-title"><span aria-hidden="true">🆕</span> <span data-ja="新着ゲーム">New games</span></h2>
   <nav class="game-picker newgames-picker" id="newgames-picker" aria-label="New games"></nav>
-</section>
-<section class="popular home-game-row" id="popular" aria-labelledby="popular-title" hidden>
-  <h2 id="popular-title" class="popular-title"><span aria-hidden="true">💗</span> <span data-ja="人気のゲーム">Popular games</span></h2>
-  <nav class="game-picker popular-picker" id="popular-picker" aria-label="Popular games"></nav>
-  <p class="pop-wait" data-ja="あそぶと人気のゲームが出てくるよ">Play some games and the popular ones will appear here!</p>
-</section>
-<section class="recent home-game-row" id="recent" aria-labelledby="recent-title" hidden>
-  <h2 id="recent-title" class="recent-title"><span aria-hidden="true">🕒</span> <span data-ja="さいきん遊んだ">Recently played</span></h2>
-  <nav class="game-picker recent-picker" id="recent-picker" aria-label="Recently played games"></nav>
 </section>
 <div class="cat-chips" id="cat-chips" role="group" aria-label="Game categories">
     <button type="button" class="cat-chip is-on" data-cat="all" data-ja="すべて">All</button>
