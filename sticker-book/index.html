@@ -29,9 +29,12 @@
 <link rel="stylesheet" href="../game-picker.css">
 <style>
 /* Gem sticker shop + gem sheet (sticker book). */
-/* main is a flex column, so #stickers (a flex item) defaults to
-   min-width:auto = its min-content width. The gem grid's min-content
-   would widen the whole page, so let the section shrink to main. */
+/* The sticker book is a plain scrolling page: it does not need the game
+   pages' flex-column toolbar layout, and that layout was the overflow
+   culprit (a flex item's min-width:auto takes its min-content width).
+   Use a normal block layout here. */
+main.game-main { display: block; }
+/* Keep this too: if main ever becomes flex again, the section can shrink. */
 #stickers { min-width: 0; }
 /* Coin dock rules copied from home.css (the chip coins.js renders). */
 .coin-dock { position: fixed; top: 8px; right: 8px; z-index: 70; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
