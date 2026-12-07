@@ -180,11 +180,27 @@
   let chartGen = 0;
   let bestRequest = null;
 
+  /* Best cache: last saved best-per-game rows. Rendered instantly like
+     the Popular cache; refreshed in the background. Empty results are
+     never saved (the v9 endpoint answers [] until v10 is deployed). */
+  const BEST_CACHE_KEY = 'momo:best:v1';
+  function readBestCache() {
+    try {
+      const cached = JSON.parse(localStorage.getItem(BEST_CACHE_KEY) || 'null');
+      if (cached && Array.isArray(cached.rows) && cached.rows.length) return cached.rows;
+    } catch { /* storage unavailable */ }
+    return null;
+  }
+  function writeBestCache(rows) {
+    try { localStorage.setItem(BEST_CACHE_KEY, JSON.stringify({ at: Date.now(), rows })); } catch { /* storage unavailable */ }
+  }
+
   function fetchBest() {
     if (!bestRequest) {
       bestRequest = fetch(CHARTS_URL + '?action=best')
         .then(res => res.json())
         .then(data => (data && Array.isArray(data.rows)) ? data.rows : [])
+        .then(rows => { if (rows.length) writeBestCache(rows); return rows; })
         .catch(() => []);
     }
     return bestRequest;
@@ -240,48 +256,74 @@
         note.textContent = pick('Play some games and the popular ones will appear here!', 'あそぶと人気のゲームが出てくるよ');
         return;
       }
-      const { metric, values } = await window.momoPopular.get();
-      if (gen !== chartGen || chartTab !== 'pop') return;
-      const ranked = Object.entries(values)
-        .filter(([, n]) => n > 0)
-        .sort((a, b) => b[1] - a[1])
-        .slice(0, 5);
-      list.replaceChildren();
-      if (!ranked.length) {
-        note.textContent = pick('Play some games and the popular ones will appear here!', 'あそぶと人気のゲームが出てくるよ');
-        return;
+      const renderPop = ({ metric, values }) => {
+        const ranked = Object.entries(values)
+          .filter(([, n]) => n > 0)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 5);
+        list.replaceChildren();
+        if (!ranked.length) return false;
+        ranked.forEach(([gameId, n], i) => {
+          const dir = window.momoPopular.dirFor(gameId);
+          const anchor = dir && anchorForDir(dir);
+          if (!anchor) return;
+          list.append(chartRow({
+            rank: i + 1,
+            anchor,
+            meta: metric === 'plays'
+              ? pick(`♥ ${n} plays`, `♥ ${n}回`)
+              : pick(`♥ ${n} players`, `♥ ${n}にん`),
+            score: null
+          }));
+        });
+        return true;
+      };
+      // Instant first paint from the last saved ranking, then refresh.
+      const cached = window.momoPopular.getCached ? window.momoPopular.getCached() : null;
+      const shownCached = cached ? renderPop(cached) : false;
+      if (!shownCached) {
+        list.replaceChildren();
+        list.append(loading);
       }
-      ranked.forEach(([gameId, n], i) => {
-        const dir = window.momoPopular.dirFor(gameId);
-        const anchor = dir && anchorForDir(dir);
-        if (!anchor) return;
-        list.append(chartRow({
-          rank: i + 1,
-          anchor,
-          meta: metric === 'plays'
-            ? pick(`♥ ${n} plays`, `♥ ${n}回`)
-            : pick(`♥ ${n} players`, `♥ ${n}にん`),
-          score: null
-        }));
-      });
+      const fresh = await window.momoPopular.get();
+      if (gen !== chartGen || chartTab !== 'pop') return;
+      if (fresh && fresh.values && Object.values(fresh.values).some(n => n > 0)) {
+        renderPop(fresh);
+      } else if (!shownCached) {
+        list.replaceChildren();
+        note.textContent = pick('Play some games and the popular ones will appear here!', 'あそぶと人気のゲームが出てくるよ');
+      }
       return;
+    }
+    const renderBest = (rows) => {
+      const shown = (rows || []).filter(r => {
+        if (!r || !r.game) return false;
+        const dir = window.momoPopular?.dirFor(r.game);
+        return dir && anchorForDir(dir);
+      }).slice(0, 8);
+      list.replaceChildren();
+      if (!shown.length) return false;
+      shown.forEach(r => {
+        const anchor = anchorForDir(window.momoPopular.dirFor(r.game));
+        list.append(chartRow({ anchor, meta: r.name, score: String(r.score) }));
+      });
+      return true;
+    };
+    // Instant first paint from the last saved board, then refresh.
+    const cachedBest = readBestCache();
+    const shownCachedBest = cachedBest ? renderBest(cachedBest) : false;
+    if (!shownCachedBest) {
+      list.replaceChildren();
+      list.append(loading);
     }
     const rows = await fetchBest();
     if (gen !== chartGen || chartTab !== 'best') return;
-    list.replaceChildren();
-    const shown = (rows || []).filter(r => {
-      if (!r || !r.game) return false;
-      const dir = window.momoPopular?.dirFor(r.game);
-      return dir && anchorForDir(dir);
-    }).slice(0, 8);
-    if (!shown.length) {
+    if (rows && rows.length) {
+      renderBest(rows);
+    } else if (!shownCachedBest) {
+      list.replaceChildren();
       note.textContent = pick('Play a game to appear on the board!', 'ゲームで遊ぶとここにのるよ');
-      return;
     }
-    shown.forEach(r => {
-      const anchor = anchorForDir(window.momoPopular.dirFor(r.game));
-      list.append(chartRow({ anchor, meta: r.name, score: String(r.score) }));
-    });
   }
 
   tabs.forEach(b => b.addEventListener('click', () => {

@@ -133,5 +133,14 @@
     return inflight;
   }
 
-  window.momoPopular = { get: getPopular, dirFor };
+  /* Instant first paint: the last saved ranking, even if older than the
+     TTL — stale rows beat a long "Loading…", and get() refreshes them. */
+  function getCached() {
+    let cached = null;
+    try { cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch { cached = null; }
+    if (cached && hasData(cached.values)) return { metric: cached.metric, values: cached.values };
+    return null;
+  }
+
+  window.momoPopular = { get: getPopular, getCached, dirFor };
 })();
