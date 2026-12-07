@@ -44,6 +44,16 @@ main.game-main > nav.game-picker {
   grid-row: auto;
   width: 100%;
   align-self: stretch;
+  margin-top: 0;
+}
+/* Visible heading for the game list (it only had an aria-label before).
+   Same order as the nav so it stays with the list at the bottom. */
+main.game-main > h3.game-picker-heading {
+  order: 99;
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 20px 0 8px;
+  color: #d6336c;
 }
 /* Keep the footer (copyright) after the game list, as in the DOM. */
 main.game-main > footer.site-footer { order: 100; }
@@ -140,6 +150,7 @@ main.game-main > footer.site-footer { order: 100; }
     </form>
     <small role="status"></small>
   </details>
+  <h3 class="game-picker-heading" data-en="More Momo games">ほかのMomoゲーム</h3>
   <nav class="game-picker" data-game-catalog aria-label="More Momo games"></nav>
 <footer class="site-footer"><a href="https://clubs.place/f/fS6twrevaLxr9ZI38eKpOUpW" target="_blank" rel="noopener noreferrer" data-ja="感想をおくる">Send feedback</a><br>© Momo.squirrels</footer>
 </main>
