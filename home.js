@@ -91,6 +91,27 @@
   window.addEventListener('pageshow', render);
 })();
 
+/* Clone a picker card's art for reuse outside the picker (Charts rows,
+   Today challenge). Some games paint their art with CSS on an empty
+   <span class="picker-illustration">, driven by the card's art class
+   (e.g. .picker-bath .picker-illustration) — cloning the span alone
+   loses that context and renders blank, so the art class travels along
+   on a wrapper. */
+function clonePickerArt(anchor) {
+  const art = anchor?.firstElementChild?.cloneNode(true);
+  if (!art) return null;
+  if (art.classList && art.classList.contains('picker-illustration')) {
+    const artClass = Array.from(anchor.classList).find(c => c.startsWith('picker-'));
+    if (artClass) {
+      const wrap = document.createElement('span');
+      wrap.className = 'picker-art-clone ' + artClass;
+      wrap.append(art);
+      return wrap;
+    }
+  }
+  return art;
+}
+
 /* Today: the date-picked challenge, three auto-checking missions, and the
    progress bar. Completing all three awards +30 gems once per day. */
 (() => {
@@ -114,7 +135,7 @@
     const artBox = document.getElementById('challenge-art');
     const anchor = anchorForDir(challenge.dir);
     artBox.replaceChildren();
-    const art = anchor?.firstElementChild?.cloneNode(true);
+    const art = clonePickerArt(anchor);
     if (art) artBox.append(art);
     document.getElementById('challenge-name').textContent = pick(challenge.en, challenge.ja);
     const nameJa = document.getElementById('challenge-name-ja');
@@ -216,7 +237,7 @@
       r.textContent = String(rank);
       a.append(r);
     }
-    const art = anchor.firstElementChild?.cloneNode(true);
+    const art = clonePickerArt(anchor);
     if (art) a.append(art);
     const name = document.createElement('span');
     name.className = 'chart-name';

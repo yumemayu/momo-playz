@@ -351,6 +351,10 @@ footer.feedback::before { content: ''; display: block; flex: 0 0 100%; height: 2
 }
 .chart-row > :first-child:not(.chart-rank) { flex: none; }
 .chart-row svg, .chart-row .game-art, .chart-row .picker-illustration { width: 26px; height: 26px; }
+/* Cloned picker art: the wrapper carries the art class so the CSS-painted
+   illustration survives outside the picker; the empty span needs a box. */
+.chart-row .picker-art-clone .picker-illustration { display: block; width: 26px; height: 26px; }
+.challenge-art .picker-art-clone .picker-illustration { display: block; width: 100%; height: 100%; }
 .chart-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .chart-meta { color: #8a4b6b; font-size: .82rem; white-space: nowrap; }
 .chart-score { min-width: 40px; text-align: right; }
