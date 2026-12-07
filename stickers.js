@@ -163,6 +163,20 @@ window.momoStickers = (() => {
     } catch {}
   }
 
+  // --- Gems: current balance and spending (gem sticker exchange).
+  function getGems() {
+    try { return parseInt(localStorage.getItem('momo:coins') || '0', 10) || 0; } catch { return 0; }
+  }
+  function spendGems(n) {
+    try {
+      const before = getGems();
+      if (before < n) return false;
+      localStorage.setItem('momo:coins', String(before - n));
+      window.dispatchEvent(new Event('momo-gems-change'));
+      return true;
+    } catch { return false; }
+  }
+
   // --- Challenge streak: consecutive days the challenge was cleared.
   const streakKey = 'momo:challenge-streak';
   function challengeStreak() {
@@ -242,5 +256,5 @@ window.momoStickers = (() => {
     link.textContent = language === 'ja' ? '✦ シール帳' : '✦ Sticker Book';
   });
 
-  return { award, dailyMission, missionProgress, todayChallenge, mission3State, markMission3, checkMissionBonus, challengeStreak, addGems, addGemsToday, gemsToday, has: id => earned.has(id), subscribe: listener => listeners.add(listener) };
+  return { award, dailyMission, missionProgress, todayChallenge, mission3State, markMission3, checkMissionBonus, challengeStreak, addGems, addGemsToday, gemsToday, getGems, spendGems, has: id => earned.has(id), subscribe: listener => listeners.add(listener) };
 })();
