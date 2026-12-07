@@ -33,6 +33,11 @@
    min-width:auto = its min-content width. The gem grid's min-content
    would widen the whole page, so let the section shrink to main. */
 #stickers { min-width: 0; }
+/* Game list: keep it full-width at the bottom of the page in every
+   layout mode. (Diagnostic 2026-12-07: in the flex layout the nav had
+   order 0, so it rendered under the header at ~205px wide, ahead of the
+   sticker sheets. order 99 puts it last; width 100% makes it full width;
+   the grid rules cover the desktop sidebar layout.) */
 main.game-main > nav.game-picker {
   order: 99;
   grid-column: 1 / -1;
@@ -40,7 +45,8 @@ main.game-main > nav.game-picker {
   width: 100%;
   align-self: stretch;
 }
-
+/* Keep the footer (copyright) after the game list, as in the DOM. */
+main.game-main > footer.site-footer { order: 100; }
 /* Coin dock rules copied from home.css (the chip coins.js renders). */
 .coin-dock { position: fixed; top: 8px; right: 8px; z-index: 70; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
 .coin-chip { position: relative; background: linear-gradient(180deg, #edeeff, #d9c8fa); border: 3px solid #bea4e7; color: #523575; font-weight: 900; font-size: 1.2rem; border-radius: 999px; padding: 8px 18px; box-shadow: 0 3px 10px #8864bb38; cursor: pointer; font-family: inherit; }
