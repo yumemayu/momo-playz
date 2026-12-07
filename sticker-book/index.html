@@ -29,6 +29,10 @@
 <link rel="stylesheet" href="../game-picker.css">
 <style>
 /* Gem sticker shop + gem sheet (sticker book). */
+/* main is a flex column, so #stickers (a flex item) defaults to
+   min-width:auto = its min-content width. The gem grid's min-content
+   would widen the whole page, so let the section shrink to main. */
+#stickers { min-width: 0; }
 /* Coin dock rules copied from home.css (the chip coins.js renders). */
 .coin-dock { position: fixed; top: 8px; right: 8px; z-index: 70; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
 .coin-chip { position: relative; background: linear-gradient(180deg, #edeeff, #d9c8fa); border: 3px solid #bea4e7; color: #523575; font-weight: 900; font-size: 1.2rem; border-radius: 999px; padding: 8px 18px; box-shadow: 0 3px 10px #8864bb38; cursor: pointer; font-family: inherit; }
@@ -63,7 +67,9 @@
 @keyframes gem-pop { 0% { transform: scale(.5); opacity: 0; } 70% { transform: scale(1.2); } 100% { transform: scale(1); opacity: 1; } }
 .gem-sheet-wrap { border: 2px solid #f2b8d0; border-radius: 20px; padding: 14px; background-color: #fff; background-image: repeating-linear-gradient(0deg, rgba(242,160,192,.28) 0 16px, transparent 16px 32px), repeating-linear-gradient(90deg, rgba(242,160,192,.28) 0 16px, transparent 16px 32px); }
 .gem-sheet-wrap .gem-sheet-card { background: #fff; border-radius: 14px; border: 2px solid #f2b8d0; padding: 12px; }
-.sticker-sheet.gem-sheet { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); }
+.sticker-sheet.gem-sheet { grid-template-columns: repeat(4, 1fr); }
+@media (min-width: 600px) { .sticker-sheet.gem-sheet { grid-template-columns: repeat(6, 1fr); } }
+@media (min-width: 900px) { .sticker-sheet.gem-sheet { grid-template-columns: repeat(8, 1fr); } }
 .sticker-sheet li.gem-slot { position: relative; min-height: 96px; padding: 8px 4px 6px; border: 2px dashed #f2b8d0; background: #fff9f0; box-shadow: none; }
 .sticker-sheet li.gem-slot.filled { border-style: solid; border-color: #e57ba5; background: #fff; }
 .sticker-sheet li.gem-slot.empty img { opacity: .22; }
